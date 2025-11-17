@@ -1,0 +1,22 @@
+<table border="5">
+    <tr>
+        <td>Category Name</td>
+        <td>Decsription</td>
+        <td>Image</td>
+        <td>Actions</td>
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.description}}</td>
+        <td>
+            <img src="{{i.c_image.url}}" alt="" height="300px" width="300px">
+        </td>
+        <td>
+            <button><a href="{% url 'c_edit' dataid=i.id %}">Edit</a></button>
+            <button><a href="{% url 'c_delete' dataid=i.id %}">Delete</a></button>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>

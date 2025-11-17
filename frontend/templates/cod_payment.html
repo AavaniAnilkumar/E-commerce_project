@@ -1,0 +1,41 @@
+{% extends "index.html" %}
+{% block content %}
+
+<style>
+.payment-box {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.invoice-box {
+    background: #f8f8f8;
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+
+<div class="payment-box">
+    <h3 class="text-center mb-3">Cash on Delivery</h3>
+
+    <div class="invoice-box">
+        <p>Actual Amount: <strong>₹{{ total }}</strong></p>
+        <p>Delivery Charge: <strong>₹40</strong></p>
+        <hr>
+        <p>Total Payable: 
+            <strong class="text-success">₹{{ total|add:"40" }}</strong>
+        </p>
+    </div>
+
+    <button class="btn btn-success w-100 mt-3" onclick="placeCOD()">Proceed & Place Order</button>
+</div>
+
+<script>
+function placeCOD() {
+    window.location.href = "{% url 'payment_success' %}";
+}
+</script>
+
+{% endblock %}

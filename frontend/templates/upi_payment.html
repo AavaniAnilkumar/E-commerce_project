@@ -1,0 +1,89 @@
+{% extends "index.html" %}
+{% block content %}
+
+<style>
+.payment-box {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.payment-option {
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.payment-option:hover {
+    background: #f4f4f4;
+}
+#upiModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+.upi-content {
+    background: white;
+    padding: 25px;
+    width: 350px;
+    margin: 100px auto;
+    border-radius: 10px;
+}
+</style>
+
+<div class="payment-box">
+    <h3 class="text-center mb-4">UPI Payment</h3>
+
+    <div class="payment-option" onclick="openModal('Google Pay')">
+        💙 Google Pay
+    </div>
+
+    <div class="payment-option" onclick="openModal('PhonePe')">
+        💜 PhonePe
+    </div>
+</div>
+
+<!-- UPI MODAL -->
+<div id="upiModal">
+  <div class="upi-content">
+    <h5 id="upiTitle"></h5>
+    <p>Enter your UPI ID:</p>
+
+    <input type="text" id="upiInput" class="form-control" placeholder="example@upi">
+
+    <p id="errorMsg" class="text-danger mt-2" style="display:none;">Invalid UPI ID</p>
+
+    <button class="btn btn-primary mt-3" onclick="validateUPI()">Verify & Pay</button>
+    <button class="btn btn-secondary mt-3" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<script>
+function openModal(app) {
+    document.getElementById("upiModal").style.display = "block";
+    document.getElementById("upiTitle").innerText = app + " - UPI Payment";
+}
+
+function closeModal() {
+    document.getElementById("upiModal").style.display = "none";
+}
+
+function validateUPI() {
+    const upi = document.getElementById("upiInput").value;
+    const validPattern = /^[a-zA-Z0-9.\-_]{3,}@[a-zA-Z]{3,}$/;
+
+    if (!validPattern.test(upi)) {
+        document.getElementById("errorMsg").style.display = "block";
+    } else {
+        window.location.href = "{% url 'payment_success' %}";
+    }
+}
+</script>
+
+{% endblock %}

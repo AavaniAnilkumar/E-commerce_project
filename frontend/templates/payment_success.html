@@ -1,0 +1,28 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container" style="max-width: 600px; margin-top: 50px;">
+    
+    <div class="text-center mb-4">
+        <h2 class="text-success">✔ Payment Successful!</h2>
+        <p>Thank you for your purchase.</p>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Shipping Address</h4>
+
+        <p><strong>Name:</strong> {{ address.full_name }}</p>
+        <p><strong>Mobile:</strong> {{ address.mobile }}</p>
+        <p><strong>Address:</strong> {{ address.address }}</p>
+        <p><strong>City:</strong> {{ address.city }}</p>
+        <p><strong>Pincode:</strong> {{ address.pincode }}</p>
+        <p><strong>State:</strong> {{ address.state }}</p>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'index' %}" class="btn btn-primary">Go to Home</a>
+    </div>
+
+</div>
+
+{% endblock %}

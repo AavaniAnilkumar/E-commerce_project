@@ -1,0 +1,38 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="payment-box">
+    <h3 class="text-center">Choose Payment Option</h3>
+
+    <div class="payment-option" onclick="location.href='{% url 'upi_payment' %}'">
+        <strong>📱 UPI</strong>
+    </div>
+
+    <div class="payment-option" onclick="location.href='{% url 'cod_payment' %}'">
+        <strong>🚚 Cash on Delivery</strong>
+    </div>
+</div>
+
+<style>
+.payment-box {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.payment-option {
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.payment-option:hover {
+    background: #f1f1f1;
+}
+</style>
+
+{% endblock %}
